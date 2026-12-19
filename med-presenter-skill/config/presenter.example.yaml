@@ -1,0 +1,85 @@
+# ==============================================================================
+# med-presenter-skill 汇报人信息与个性化配置文件模板
+# 支持双版本母版：refined（默认极简宽画布版）与 classic（经典左侧身份时间轴版）
+# 使用方法：
+#   1. 复制本文件为 presenter.local.yaml（已被 .gitignore 忽略，不会误传到 GitHub）
+#   2. 按需修改下方字段（留空的图片路径将保留原母版图片不变）
+#   3. 运行命令生成你的专属定制母版：
+#      - 默认生成 refined 版：
+#        python scripts/customize_template.py --config config/presenter.local.yaml --output my_refined.pptx
+#      - 生成 classic 版：
+#        python scripts/customize_template.py --variant classic --config config/presenter.local.yaml --output my_classic.pptx
+#      - 同时生成两套个人母版：
+#        python scripts/customize_template.py --variant all --config config/presenter.local.yaml --output my_templates/
+# ==============================================================================
+
+presenter:
+  # 封面（及 classic 尾页左侧）显示的完整英文名
+  name_en_full: "Runshan Gui"
+  # classic 正文页（1-7节）左侧显示的英文缩写名（refined 版无左侧栏，自动忽略）
+  name_en_short: "R. Gui"
+  # 中文姓名（封面及 classic 左侧栏默认使用 楷体 加粗显示）
+  name_zh: "桂润山"
+  # 学位/职称（例如 "M.D."、"Ph.D."、"M.D., Ph.D."、"M.S."）
+  degree: "M.D."
+
+affiliation:
+  # 封面与尾页底部单位信息（两行，较精简；refined 与 classic 均生效）
+  cover_line1: "Department of Colorectal Surgery, Fudan University Shanghai Cancer Center, Shanghai, China"
+  cover_line2: "Department of Oncology, Shanghai Medical College, Fudan University, Shanghai, China"
+  # 正文页底部单位信息（两行，可带缩写与邮编地址；refined 与 classic 均生效）
+  body_line1: "Department of Colorectal Surgery, Fudan University Shanghai Cancer Center (FUSCC), Shanghai 200032, China"
+  body_line2: "Department of Oncology, Shanghai Medical College, Fudan University, 131 Dong’an Road, Shanghai 200032, China"
+
+cover_defaults:
+  # 封面默认演示主标题与副标题（refined 版标准居中，classic 版沿用原封面排版）
+  title_line1: "Main Title of Your Clinical or Biomedical Study"
+  title_line2: "Subtitle / Study Cohort or Mechanistic Focus"
+  # 合作者与导师信息（不需要可留空字符串 ""）
+  collaborator: "Collaborator Name Ph.D. (合作者姓名)"
+  supervisor_1: "Prof. Supervisor Name Ph.D. (导师姓名)"
+  supervisor_2: "Co-Supervisor Name M.D. (副导师/共同指导)"
+
+contact:
+  # 尾页 "Contact me:" 处展示的联系邮箱（建议主邮箱放学校/医院邮箱，次邮箱可选填，不需要可留空 ""）
+  email_primary: "your.name@institution.edu"
+  email_secondary: "your.email@example.com"
+
+branding_images:
+  # 以下图片路径支持相对路径或绝对路径；留空 "" 表示保留母版现有图片
+  # --- refined 与 classic 均生效 ---
+  # 1. 左下角医院/学院圆形徽标
+  bottom_emblem: ""
+  # 2. 封面与尾页右上角双 Logo（左：大学 Logo，右：医学院/医院 Logo）
+  top_logo_left: ""
+  top_logo_right: ""
+
+  # --- 仅 classic 版生效（refined 版已移除左侧个人栏与尾页二维码/横幅，会自动跳过） ---
+  # 3. 个人头像（建议正方形 PNG/JPG，如 400x400）
+  avatar: ""
+  # 4. 尾页左侧二维码与课题组/公众号横幅
+  closing_qr: ""
+  closing_banner_1: ""
+  closing_banner_2: ""
+
+ai_declaration:
+  # 是否默认在完整汇报中启用第 7 节「生成式 AI 使用声明页」（true / false）
+  enabled_by_default: false
+  # 若启用，可在母版第 7 节自动替换的模型名称与辅助范围
+  model_1: "Gemini"
+  model_2: "DeepSeek"
+  assisted_tasks: "experimental design, statistical analysis, and manuscript writing"
+
+preferences:
+  # 默认母版风格变体：refined（极简宽画布，默认） | classic（经典左侧身份时间轴）
+  template_variant: "refined"
+  # 默认汇报场景：full-research | journal-club | lab-progress
+  default_scenario: "full-research"
+  # 默认语言模式：bilingual（英文标题出处 + 中文要点讲稿） | en（全英文国际会议）
+  default_language_mode: "bilingual"
+  # 主题主色（十六进制，不含 #；默认 4874CB 对应母版蓝色圆标与时间轴节点）
+  accent_hex: "4874CB"
+  # 要点关键词高亮色（默认 C00000 暗红）
+  highlight_hex: "C00000"
+  # 原图区域圈注框颜色（默认 7030A0 紫色）
+  callout_box_hex: "7030A0"

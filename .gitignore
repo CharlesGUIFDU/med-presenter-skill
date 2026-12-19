@@ -1,0 +1,26 @@
+# Local personal presenter configs & generated private templates (NEVER commit)
+*.local.yaml
+*.local.yml
+*.local.json
+presenter.local.*
+my_*.pptx
+*_personal*.pptx
+*_private*.pptx
+
+# Private branding images placed locally
+private_assets/
+local_images/
+
+# Office temporary lock files
+~$*.pptx
+~$*.potx
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS metadata
+.DS_Store
+Thumbs.db
