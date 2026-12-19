@@ -112,47 +112,6 @@ python scripts/check_deck.py assets/template_classic.pptx --public-audit --stric
 
 ---
 
-## 如何上传到你自己的 GitHub 仓库
-
-### 前置准备
-1. 登录 [GitHub](https://github.com/)，点击右上角 **`+` → `New repository`**。
-2. 仓库名填写 **`med-presenter-skill`**，选择 **Public**，**不要**勾选 “Add a README file” 或 “.gitignore”（本地均已准备好），点击 **Create repository**。
-3. 确认本机已安装 Git（终端运行 `git --version`）。
-
-### 在终端执行推送命令（Windows PowerShell / macOS / Linux 通用）
-
-```powershell
-# 1. 进入本项目根目录
-cd "C:\Users\Gui Runshan\Desktop\med-presenter-skill"
-
-# 2. 推送前对双母版各做一次严格隐私体检（确保 Errors: 0, Warnings: 0）
-python med-presenter-skill\scripts\check_deck.py med-presenter-skill\assets\template_refined.pptx --public-audit --strict
-python med-presenter-skill\scripts\check_deck.py med-presenter-skill\assets\template_classic.pptx --public-audit --strict
-
-# 3. 初始化本地 Git 仓库并提交
-git init
-git branch -M main
-git add .
-git status   # 再次确认列表中没有 presenter.local.yaml 或个人私有文件
-git commit -m "feat: release med-presenter-skill with classic and refined master variants"
-
-# 4. 关联你的 GitHub 远程仓库（把 <your-username> 替换成你的 GitHub 用户名）
-git remote add origin https://github.com/<your-username>/med-presenter-skill.git
-
-# 5. 推送到 GitHub
-git push -u origin main
-```
-
-> 若之前已经 `git init` 并推送过旧版本，只需执行增量更新推送：
-> ```powershell
-> cd "C:\Users\Gui Runshan\Desktop\med-presenter-skill"
-> git add .
-> git commit -m "feat: add refined wide-canvas master variant with dual-variant switcher"
-> git push
-> ```
-
----
-
 ## 致谢与许可
 
 - 本项目以 [MIT License](LICENSE) 开源，欢迎任何临床与生物医学研究者 Fork 并定制为自己的专属课题组汇报 Skill。
