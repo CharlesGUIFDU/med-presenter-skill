@@ -41,33 +41,6 @@
 
 ---
 
-## 仓库目录结构
-
-```text
-med-presenter-skill/
-├── README.md                                  # 中文主说明文档
-├── README_EN.md                               # 英文说明文档
-├── LICENSE                                    # MIT 开源协议
-├── .gitignore                                 # 忽略本地私人配置、真实照片与生成产物
-└── med-presenter-skill/                       # 可直接安装的标准化 Skill 目录
-    ├── SKILL.md                               # 核心 Skill 指令（双版本切换、场景预设、5 条硬性规范）
-    ├── assets/
-    │   ├── template_refined.pptx              # Refined 极简宽画布母版（默认）
-    │   └── template_classic.pptx              # Classic 经典左侧时间轴母版（原版保留）
-    ├── config/
-    │   └── presenter.example.yaml             # 汇报人信息与个性化配置模板
-    ├── references/
-    │   ├── layout-and-master.md               # Refined 与 Classic 双版本坐标、字号、色板与版式规范
-    │   ├── bilingual-and-notes.md             # 中英双语写作、暗红高亮纪律、四步逐字稿与全英文切换
-    │   ├── citations-and-evidence.md          # 原图复用顺序、紫框/白块规范、#002060 出处与可编辑自检
-    │   └── customization-guide.md             # 完整可修改清单与定制教程
-    └── scripts/
-        ├── requirements.txt                   # Python 依赖（PyYAML, lxml, Pillow）
-        ├── customize_template.py              # 一键批量定制母版脚本（支持 --variant refined|classic|all）
-        └── check_deck.py                      # 自动识别变体的 PPT 格式合规与隐私体检脚本
-```
-
----
 
 ## 快速开始
 
